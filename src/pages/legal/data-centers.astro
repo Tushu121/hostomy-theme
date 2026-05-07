@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../site.config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Data centers', url: `${site.url}/legal/data-centers` },
+  ]),
+];
+
+const regions = [
+  { code: 'US-EAST', city: 'Ashburn, VA', notes: 'Low-latency to major US metros' },
+  { code: 'US-WEST', city: 'Los Angeles, CA', notes: 'Optimized for APAC handoff' },
+  { code: 'EU-CENTRAL', city: 'Frankfurt, DE', notes: 'GDPR-aligned operations' },
+  { code: 'EU-WEST', city: 'London, UK', notes: 'Finance & media workloads' },
+  { code: 'APAC', city: 'Singapore', notes: 'Southeast Asia edge' },
+  { code: 'APAC', city: 'Tokyo, JP', notes: 'Gaming & real-time APIs' },
+  { code: 'LATAM', city: 'São Paulo, BR', notes: 'Portuguese/Spanish support hours overlap' },
+];
+---
+
+<BaseLayout
+  title="Data centers & network"
+  description="Hostomy global regions, peering strategy, and how to select the optimal POP for your audience."
+  canonicalPath="/legal/data-centers"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Legal', href: '/legal/data-centers' },
+        { label: 'Data centers' },
+      ]}
+    />
+    <h1 class="font-display text-4xl font-bold text-slate-900">Global footprint</h1>
+    <p class="mt-6 max-w-2xl text-lg text-slate-600">
+      Choose a region close to your users during checkout. Latency maps and live capacity indicators are available in
+      the client area.
+    </p>
+  </div>
+  <div class="mx-auto max-w-content px-4 pb-20 md:pb-28">
+    <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-slate-50 text-slate-500">
+          <tr>
+            <th class="p-4 font-medium">Region</th>
+            <th class="p-4 font-medium">Location</th>
+            <th class="p-4 font-medium">Highlights</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-slate-600">
+          {
+            regions.map((row) => (
+              <tr class="bg-white">
+                <td class="p-4 font-mono text-xs font-medium text-brand-600">{row.code}</td>
+                <td class="p-4 font-medium text-slate-900">{row.city}</td>
+                <td class="p-4">{row.notes}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-6 text-sm text-slate-500">
+      Replace this table with your actual POP list and certifications (ISO 27001, PCI, etc.).
+    </p>
+  </div>
+</BaseLayout>

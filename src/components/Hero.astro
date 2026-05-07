@@ -1,0 +1,139 @@
+---
+import Badge from './Badge.astro';
+import Button from './Button.astro';
+import HeroHostingVisual from './HeroHostingVisual.astro';
+import HeroDecorWaves from './HeroDecorWaves.astro';
+import HeroDecorBlobs from './HeroDecorBlobs.astro';
+
+interface Props {
+  badge?: string;
+  title?: string;
+  titleLead?: string;
+  titleAccent?: string;
+  subtitle: string;
+  bullets: string[];
+  priceLabel?: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta?: { label: string; href: string; external?: boolean };
+}
+
+const {
+  badge,
+  title,
+  titleLead,
+  titleAccent,
+  subtitle,
+  bullets,
+  priceLabel,
+  primaryCta,
+  secondaryCta,
+} = Astro.props;
+
+const useSplit = Boolean(titleLead && titleAccent);
+
+/** Stagger after subtitle so headline → tagline → bullets read in order */
+const bulletAnimBase = 0.92;
+---
+
+<!-- overflow-x-hidden forces overflow-y:auto in many browsers → inner scrollbar; use clip + decor mask instead -->
+<section class="relative isolate overflow-x-clip bg-white pb-16 pt-10 text-slate-800 md:pb-24 md:pt-16">
+  <!-- Decorative layers clipped to hero (no inner scroll) -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <HeroDecorBlobs />
+    <HeroDecorWaves />
+  </div>
+
+  <div class="relative z-10 mx-auto grid max-w-content gap-12 px-4 lg:grid-cols-2 lg:items-center lg:gap-16">
+    <div class="min-w-0">
+      {badge && (
+        <Badge tone="light" class="hero-motion-in mb-6 animate-hero-rise motion-reduce:animate-none">
+          {badge}
+        </Badge>
+      )}
+      <!-- Headline: “Fast, reliable, secure web hosting services.” — rises from below on load -->
+      <div class="hero-headline-clip overflow-hidden pb-1.5 md:pb-2">
+        <h1
+          class="hero-motion-in animate-hero-headline delay-150 font-display text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 motion-reduce:animate-none md:text-5xl lg:text-6xl"
+        >
+          {
+            useSplit ? (
+              <>
+                <span>{titleLead}</span>{' '}
+                <span class="text-brand-600">{titleAccent}</span>
+              </>
+            ) : (
+              <span>{title}</span>
+            )
+          }
+        </h1>
+      </div>
+      <p
+        class="hero-motion-in animate-hero-rise mt-6 text-lg text-slate-600 delay-700 motion-reduce:animate-none md:text-xl"
+      >
+        {subtitle}
+      </p>
+      <ul class="mt-8 space-y-3 text-slate-700">
+        {
+          bullets.map((b, i) => (
+            <li
+              class="hero-motion-in animate-hero-rise flex items-start gap-3 motion-reduce:animate-none"
+              style={{ animationDelay: `${bulletAnimBase + i * 0.055}s` }}
+            >
+              <span
+                class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-100 text-sky-600"
+                aria-hidden="true"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M11.5 3.5L5.25 9.75L2.5 7"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+              <span>{b}</span>
+            </li>
+          ))
+        }
+      </ul>
+      {
+        priceLabel && (
+          <p
+            class="hero-motion-in animate-hero-rise mt-8 text-sm text-slate-500 motion-reduce:animate-none"
+            style={{ animationDelay: `${bulletAnimBase + bullets.length * 0.055 + 0.04}s` }}
+          >
+            Starting at <span class="text-2xl font-bold text-slate-900">{priceLabel}</span>
+            <span class="text-slate-400">/mo</span>
+          </p>
+        )
+      }
+      <div
+        class="hero-motion-in animate-hero-rise mt-8 flex flex-col gap-3 motion-reduce:animate-none sm:flex-row sm:items-center"
+        style={{
+          animationDelay: `${bulletAnimBase + bullets.length * 0.055 + (priceLabel ? 0.1 : 0.04)}s`,
+        }}
+      >
+        <Button href={primaryCta.href}>{primaryCta.label}</Button>
+        {
+          secondaryCta && (
+            <Button
+              href={secondaryCta.href}
+              variant="secondaryOnLight"
+              external={secondaryCta.external}
+            >
+              {secondaryCta.label}
+            </Button>
+          )
+        }
+      </div>
+    </div>
+    <div
+      class="hero-motion-in hidden min-w-0 lg:block lg:animate-hero-rise motion-reduce:animate-none lg:pl-2"
+      style={{ animationDelay: '0.28s' }}
+    >
+      <HeroHostingVisual />
+    </div>
+  </div>
+</section>

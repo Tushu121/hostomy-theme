@@ -1,0 +1,18 @@
+---
+interface Props {
+  class?: string;
+  /** `light` = pill on pale hero (Hostomy-style) */
+  tone?: 'dark' | 'light';
+}
+
+const { class: className = '', tone = 'dark' } = Astro.props;
+
+const tones = {
+  dark: 'border-brand-500/30 bg-brand-500/10 text-brand-100',
+  light: 'border-sky-200/80 bg-sky-50/90 text-sky-800 shadow-sm',
+};
+---
+
+<span class={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${tones[tone]} ${className}`}>
+  <slot />
+</span>

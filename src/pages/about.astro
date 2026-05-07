@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { site } from '../site.config';
+import { breadcrumbSchema } from '../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'About', url: `${site.url}/about` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="About us"
+  description="Learn about Hostomy — our mission, how we operate global infrastructure, and why thousands of teams trust us with their uptime."
+  canonicalPath="/about"
+  jsonLd={jsonLd}
+>
+  <div class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+      <h1 class="font-display text-4xl font-bold text-slate-900 md:text-5xl">Engineering-led hosting</h1>
+      <p class="mt-6 max-w-3xl text-lg text-slate-600">
+        {site.name} blends carrier-grade networking with a support culture that values ownership. We build automation
+        for the boring parts so our engineers can focus on incidents, performance reviews, and customer outcomes.
+      </p>
+    </div>
+  </div>
+  <article class="prose-light mx-auto max-w-3xl space-y-6 px-4 py-12 pb-20 text-slate-700 md:pb-28">
+    <h2 class="font-display text-2xl font-semibold text-slate-900">Mission</h2>
+    <p>
+      Make best-practice infrastructure accessible to every team — from solo founders to agencies managing hundreds of
+      properties — without sacrificing transparency or human support.
+    </p>
+    <h2 class="font-display text-2xl font-semibold text-slate-900">How we operate</h2>
+    <p>
+      Our platform teams run weekly capacity reviews, chaos testing on staging stacks, and collaborative incident
+      reviews (blameless postmortems) so lessons propagate across regions.
+    </p>
+    <h2 class="font-display text-2xl font-semibold text-slate-900">Security & compliance</h2>
+    <p>
+      Baseline controls include hardware-backed virtualization boundaries, encrypted management planes, and optional
+      compliance packs for regulated industries (available via sales).
+    </p>
+  </article>
+</BaseLayout>

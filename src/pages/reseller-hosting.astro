@@ -1,0 +1,289 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HostingPricingCards from '../components/HostingPricingCards.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import CTABand from '../components/CTABand.astro';
+import Button from '../components/Button.astro';
+import PerformanceFeatureIcon from '../components/PerformanceFeatureIcon.astro';
+import { resellerPlans } from '../data/plans';
+import { resellerFaqs } from '../data/faqs';
+import { site } from '../site.config';
+import { faqPageSchema, breadcrumbSchema } from '../lib/schema';
+
+const canonicalPath = '/reseller-hosting';
+const jsonLd = [
+  faqPageSchema(resellerFaqs),
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Reseller hosting', url: `${site.url}${canonicalPath}` },
+  ]),
+];
+
+const highlights = [
+  {
+    icon: 'global' as const,
+    title: 'White-label ready',
+    body: 'WHM, private nameservers, and per-client cPanel — your brand on the invoice, our stack underneath.',
+  },
+  {
+    icon: 'migration' as const,
+    title: 'Bulk onboarding',
+    body: 'Priority migration windows when you are moving dozens of accounts — staged cutovers with clear checkpoints.',
+  },
+  {
+    icon: 'security' as const,
+    title: 'Isolated tenants',
+    body: 'Each cPanel account stays logically separate with SSL, backups, and malware tooling per site.',
+  },
+  {
+    icon: 'support' as const,
+    title: 'Partner escalation',
+    body: 'Reach humans who understand WHM, DNS, and billing edge cases — not just front-line scripts.',
+  },
+];
+
+const included = [
+  { title: 'WHM + package templates', desc: 'Create sellable plans once, then provision accounts in seconds.' },
+  { title: 'Pooled NVMe storage', desc: 'Share disk across your fleet with clear fair-use expectations in policy.' },
+  { title: 'JetBackup per account', desc: 'Clients self-restore files or databases without opening a ticket.' },
+  { title: 'WHMCS-friendly DNS', desc: 'Templates and records that play nice with common billing stacks (50+ tier).' },
+];
+
+const steps = [
+  {
+    n: '01',
+    title: 'Choose your tier',
+    body: 'Reseller 25, 50, or 100 — match account ceilings to your active client count and growth plan.',
+  },
+  {
+    n: '02',
+    title: 'Brand WHM & DNS',
+    body: 'Set private nameservers, logo touches, and package limits so every new signup feels like your product.',
+  },
+  {
+    n: '03',
+    title: 'Onboard clients',
+    body: 'Provision cPanel users, migrate in bulk, and hand off SSL + backups without babysitting the stack.',
+  },
+];
+---
+
+<BaseLayout
+  title="Reseller hosting"
+  description="White-label cPanel reseller hosting with WHM, pooled NVMe storage, JetBackup, and WHMCS-ready DNS templates for growing agencies."
+  canonicalPath={canonicalPath}
+  jsonLd={jsonLd}
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden border-b border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-sky-50/40">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-20 top-0 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl"></div>
+      <div class="absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-sky-200/50 blur-3xl"></div>
+    </div>
+
+    <div class="mx-auto max-w-content px-4 pb-16 pt-10 md:pb-20 md:pt-14">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Reseller hosting' }]} />
+
+      <div class="mt-8 grid gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-center lg:gap-16">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">Partner program</p>
+          <h1 class="mt-3 font-display text-4xl font-bold tracking-tight text-slate-900 md:text-5xl lg:text-[2.75rem] lg:leading-[1.12]">
+            Reseller hosting your clients will trust — and you can scale
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+            White-label cPanel, pooled NVMe, and WHM tooling in one place. Built for agencies and hosts who need
+            predictable economics, clean handoffs, and support that speaks WHMCS and DNS.
+          </p>
+
+          <div class="mt-6 flex flex-wrap gap-2">
+            <span class="rounded-full border border-sky-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+              WHM + cPanel
+            </span>
+            <span class="rounded-full border border-sky-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+              Private nameservers
+            </span>
+            <span class="rounded-full border border-sky-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+              Pooled NVMe
+            </span>
+            <span class="rounded-full border border-sky-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-slate-700 shadow-sm">
+              Free SSL / site
+            </span>
+          </div>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <Button href="#plans">View tiers &amp; pricing</Button>
+            <Button href={site.ticketUrl} variant="secondaryOnLight" external>Partner onboarding</Button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="rounded-3xl border border-slate-200/90 bg-white p-6 shadow-[0_24px_60px_-20px_rgba(14,165,233,0.35)] md:p-8">
+            <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Partner snapshot</p>
+            <ul class="mt-5 space-y-4">
+              <li class="flex gap-4 border-b border-slate-100 pb-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-brand-600">
+                  <PerformanceFeatureIcon name="global" class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="font-semibold text-slate-900">Your brand, our metal</p>
+                  <p class="mt-1 text-sm text-slate-600">Sell hosting under your name with WHM control and client isolation.</p>
+                </div>
+              </li>
+              <li class="flex gap-4 border-b border-slate-100 pb-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-brand-600">
+                  <PerformanceFeatureIcon name="migration" class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="font-semibold text-slate-900">Migration muscle</p>
+                  <p class="mt-1 text-sm text-slate-600">Priority queues when you are moving many cPanel accounts at once.</p>
+                </div>
+              </li>
+              <li class="flex gap-4">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-brand-600">
+                  <PerformanceFeatureIcon name="guarantee" class="h-5 w-5" />
+                </span>
+                <div>
+                  <p class="font-semibold text-slate-900">Clear account limits</p>
+                  <p class="mt-1 text-sm text-slate-600">25, 50, or 100 cPanel seats — upgrade when your book of business grows.</p>
+                </div>
+              </li>
+            </ul>
+            <p class="mt-6 rounded-2xl bg-slate-50 px-4 py-3 text-center text-sm font-medium text-slate-600">
+              From <span class="font-bold text-slate-900">${resellerPlans[0]?.priceMonthly ?? '19.95'}</span>
+              <span class="text-slate-400">/mo</span>
+              · Transparent renewals
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why partners choose this -->
+  <section class="border-b border-slate-100 bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-content px-4">
+      <SectionHeading
+        eyebrow="Why Hostomy reseller"
+        title="Infrastructure partners can sell with confidence"
+        subtitle="You focus on clients and billing — we keep the platform patched, monitored, and fast."
+      />
+      <div class="grid gap-6 md:grid-cols-2">
+        {
+          highlights.map((h) => (
+            <div class="group rounded-2xl border border-slate-200 bg-slate-50/50 p-6 transition hover:border-sky-200 hover:bg-white hover:shadow-card md:p-7">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-brand-600 shadow-sm ring-1 ring-slate-100 transition group-hover:ring-sky-200">
+                <PerformanceFeatureIcon name={h.icon} class="h-5 w-5" />
+              </div>
+              <h3 class="mt-4 font-display text-lg font-semibold text-slate-900">{h.title}</h3>
+              <p class="mt-2 text-slate-600 leading-relaxed">{h.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="plans" class="relative isolate scroll-mt-20 border-y border-slate-200/60 bg-gradient-to-b from-white via-slate-50/80 to-white py-20 md:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute left-1/2 top-0 h-px w-[min(100%,56rem)] -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-200/80 to-transparent"></div>
+      <div class="absolute left-1/2 top-24 h-64 w-64 -translate-x-1/2 rounded-full bg-sky-100/50 blur-3xl"></div>
+    </div>
+
+    <div class="mx-auto max-w-content px-4">
+      <div class="mx-auto mb-14 max-w-3xl text-center md:mb-16">
+        <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-sky-200/80 bg-sky-50/90 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-brand-700">
+          Tiers
+        </p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-slate-900 md:text-4xl lg:text-[2.5rem] lg:leading-tight">
+          Reseller plans that scale with your book
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-slate-600">
+          Compare 25, 50, and 100 cPanel account limits. Overage and renewal rules stay documented — no mystery line
+          items in the client area.
+        </p>
+      </div>
+
+      <HostingPricingCards plans={resellerPlans} id="reseller-plans-table" />
+
+      <p class="mx-auto mt-12 max-w-2xl text-center text-sm leading-relaxed text-slate-500">
+        Account limits refer to individual cPanel users. Introductory rates may apply to your first term; standard
+        renewal pricing and taxes follow your invoice and region.
+      </p>
+    </div>
+  </section>
+
+  <!-- Everything included -->
+  <section class="border-y border-slate-100 bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-content px-4">
+      <div class="grid gap-12 lg:grid-cols-2 lg:items-start lg:gap-16">
+        <div>
+          <SectionHeading
+            title="What every tier includes"
+            subtitle="Core partner tooling is included — you are not nickel-and-dimed for WHM basics or SSL for every subdomain."
+          />
+          <div class="mt-8 flex flex-wrap gap-3">
+            <Button href="/contact" variant="secondary">Talk to partnerships</Button>
+            <Button href={site.clientAreaUrl} variant="ghost" external>Client area</Button>
+          </div>
+        </div>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {
+            included.map((item) => (
+              <li class="rounded-2xl border border-slate-200 bg-slate-50/80 p-5 transition hover:border-brand-200 hover:bg-sky-50/30">
+                <p class="font-semibold text-slate-900">{item.title}</p>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="bg-slate-900 py-16 text-white md:py-20">
+    <div class="mx-auto max-w-content px-4">
+      <div class="mx-auto mb-12 max-w-3xl text-center md:mb-14">
+        <p class="mb-2 text-sm font-semibold uppercase tracking-wide text-sky-400">How it works</p>
+        <h2 class="font-display text-3xl font-bold tracking-tight text-white md:text-4xl">From tier pick to paying clients</h2>
+        <p class="mt-4 text-lg text-slate-300">
+          A straight path for agencies onboarding their first reseller line — or hosts moving a full book of business.
+        </p>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          steps.map((s) => (
+            <div class="relative rounded-2xl border border-slate-700/80 bg-slate-800/50 p-6 backdrop-blur-sm md:p-7">
+              <span class="font-mono text-sm font-bold text-brand-400">{s.n}</span>
+              <h3 class="mt-3 font-display text-lg font-semibold text-white">{s.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-slate-300">{s.body}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + CTA -->
+  <section class="mx-auto max-w-content px-4 py-16 md:py-24">
+    <SectionHeading
+      align="center"
+      title="Frequently asked questions"
+      subtitle="Reseller limits, billing, migrations, and when to step up to a larger tier or VPS."
+    />
+    <div class="mx-auto max-w-3xl">
+      <FAQAccordion items={resellerFaqs} idPrefix="reseller" />
+    </div>
+    <div class="mt-14 md:mt-16">
+      <CTABand
+        title="Need higher account ceilings?"
+        subtitle="Private cloud slices and dedicated reseller nodes are available for established MSPs."
+        primary={{ label: 'Talk to partnerships', href: '/contact' }}
+        secondary={{ label: 'Compare VPS', href: '/vps-hosting' }}
+      />
+    </div>
+  </section>
+</BaseLayout>

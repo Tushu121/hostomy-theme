@@ -1,0 +1,48 @@
+---
+import type { Testimonial } from '../data/testimonials';
+
+interface Props {
+  items: Testimonial[];
+}
+
+const { items } = Astro.props;
+---
+
+<div class="rounded-3xl border border-slate-200/80 bg-white/70 p-5 shadow-[0_30px_80px_-35px_rgba(15,23,42,0.35)] backdrop-blur-sm md:p-7 lg:p-8">
+  <div class="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+    {
+      items.map((t) => (
+        <article class="group relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-[0_12px_30px_-18px_rgba(15,23,42,0.3)] transition duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-22px_rgba(14,165,233,0.45)]">
+          <div class="pointer-events-none absolute -right-7 -top-7 h-24 w-24 rounded-full bg-sky-100/70 blur-xl transition duration-300 group-hover:bg-sky-200/80"></div>
+
+          <div class="relative flex items-center justify-between">
+            <div class="flex items-center gap-1 text-amber-400" aria-label="5 out of 5 stars">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <span class="text-2xl font-serif leading-none text-sky-200">“</span>
+          </div>
+
+          <blockquote class="relative mt-4 text-[15px] leading-7 text-slate-600">
+            {t.quote}
+          </blockquote>
+
+          <footer class="relative mt-6 border-t border-slate-100 pt-4">
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-sky-100 to-brand-100 text-sm font-bold text-brand-700">
+                {t.name
+                  .split(' ')
+                  .map((n) => n[0])
+                  .slice(0, 2)
+                  .join('')}
+              </div>
+              <div>
+                <p class="font-semibold text-slate-900">{t.name}</p>
+                <p class="text-sm text-slate-500">{t.role}</p>
+              </div>
+            </div>
+          </footer>
+        </article>
+      ))
+    }
+  </div>
+</div>

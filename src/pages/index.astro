@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StatsRow from '../components/StatsRow.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import HostingServicesShowcase from '../components/HostingServicesShowcase.astro';
+import PerformanceSection from '../components/PerformanceSection.astro';
+import TestimonialGrid from '../components/TestimonialGrid.astro';
+import CTABand from '../components/CTABand.astro';
+import AfterService from '../components/AfterService.astro';
+import { site } from '../site.config';
+import { testimonials } from '../data/testimonials';
+import { organizationSchema, websiteSchema } from '../lib/schema';
+
+const jsonLd = [organizationSchema(), websiteSchema()];
+
+const stats = [
+  { value: `${site.stats.yearsExperience}`, label: 'Years experience' },
+  { value: site.stats.happyClients, label: 'Happy clients globally' },
+  { value: site.stats.domainsHosted, label: 'Domains hosted online' },
+  { value: site.stats.datacenters, label: 'Datacenters worldwide' },
+];
+
+const features = [
+  {
+    icon: 'speed' as const,
+    title: 'Elite speed that adapts to traffic',
+    body: 'Loading performance that flexes with real visitors — NVMe storage, generous bandwidth, and modern AMD EPYC compute so quiet hours stay instant and busy days stay steady.',
+  },
+  {
+    icon: 'support' as const,
+    title: '24/7 instant expert support',
+    body: 'Help is one click away, day or night — real technicians on chat and ticket, trained to fix hosting issues fast instead of bouncing you between departments.',
+  },
+  {
+    icon: 'guarantee' as const,
+    title: '30-day money-back guarantee',
+    body: 'Run your site on a paid plan with room to change your mind — if we are not the right host inside the published window, follow the simple refund steps in our policy instead of arguing over hidden carve-outs.',
+  },
+  {
+    icon: 'global' as const,
+    title: 'Global hosting locations',
+    body: 'Choose regions that match your audience — lower latency for visitors worldwide, one familiar control panel, and room to expand into new markets when you are ready.',
+  },
+  {
+    icon: 'security' as const,
+    title: 'Security included from day one',
+    body: 'Free SSL, hardened defaults, and optional isolation when you need it — fewer surprises in your logs and a clearer path when it is time to lock things down further.',
+  },
+  {
+    icon: 'migration' as const,
+    title: 'Seamless migrations, zero guesswork',
+    body: 'We schedule the move, watch DNS and certificates, and validate real traffic before we call it done — you get a timeline you can plan around, not a vague "should be fine."',
+  },
+];
+---
+
+<BaseLayout
+  title="Fast, reliable, secure web hosting"
+  description={site.description}
+  canonicalPath="/"
+  jsonLd={jsonLd}
+>
+  <Hero
+    titleLead="Fast, reliable, secure"
+    titleAccent="web hosting services."
+    subtitle="Enjoy fast, secure, and scalable web hosting with LiteSpeed performance, automated backups, free migration, and a unified control panel designed for flexibility and growth."
+    bullets={[
+      'NVMe SSD + LiteSpeed',
+      'Daily backups & free SSL',
+      '99.9% uptime guarantee',
+      '30-day money-back guarantee',
+    ]}
+    priceLabel="$2.95"
+    primaryCta={{ label: 'Choose my plan', href: '/shared-hosting#plans' }}
+    secondaryCta={{ label: 'Chat with us', href: site.chatUrl, external: true }}
+  />
+
+  <StatsRow stats={stats} />
+
+  <HostingServicesShowcase />
+
+  <section class="mx-auto max-w-content px-4 pb-8 md:pb-10">
+    <CTABand
+      title="Not sure which service is right for you?"
+      subtitle="Our team will help you pick the right plan — no pressure, no jargon."
+      primary={{ label: 'Get a free consultation', href: site.chatUrl, external: true }}
+      secondary={{ label: 'Browse plans', href: '/shared-hosting#plans' }}
+    />
+  </section>
+
+  <section class="border-y border-slate-100 bg-slate-50 pt-10 pb-14 md:pt-12 md:pb-16">
+    <div class="mx-auto max-w-content px-4">
+      <PerformanceSection
+        eyebrow="Performance"
+        title="Crafted by experts, perfected for performance"
+        subtitle="Every stack detail is tuned for stability and speed — from kernel params to edge caching."
+        features={features}
+      />
+    </div>
+  </section>
+
+  <AfterService />
+
+  <section class="relative isolate overflow-hidden border-y border-slate-100 bg-gradient-to-b from-slate-50 via-white to-slate-50 py-16 md:py-24">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute left-1/2 top-8 h-52 w-52 -translate-x-1/2 rounded-full bg-sky-100/70 blur-3xl"></div>
+      <div class="absolute bottom-8 right-8 h-40 w-40 rounded-full bg-brand-100/60 blur-3xl"></div>
+    </div>
+    <div class="mx-auto max-w-content px-4">
+    <SectionHeading
+      eyebrow="Testimonials"
+      title="Trusted by teams that care about uptime"
+      subtitle="Real feedback from founders, agencies, and engineering teams running production sites on Hostomy."
+      align="center"
+    />
+    <TestimonialGrid items={testimonials} />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-content px-4 pb-20 md:pb-28">
+    <CTABand
+      title="Ready to get started?"
+      subtitle="Your site deserves hosting that is fast, reliable, and stress-free. Let's get you online."
+      primary={{ label: 'Get started', href: '/shared-hosting#plans' }}
+      secondary={{ label: "Let's talk", href: site.chatUrl, external: true }}
+    />
+  </section>
+</BaseLayout>

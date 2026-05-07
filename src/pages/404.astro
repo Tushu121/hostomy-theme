@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you requested could not be found." canonicalPath="/404">
+  <div class="mx-auto max-w-content px-4 py-24 text-center md:py-32">
+    <p class="text-sm font-semibold uppercase tracking-wide text-brand-600">404</p>
+    <h1 class="mt-4 font-display text-4xl font-bold text-slate-900 md:text-5xl">This page drifted offline</h1>
+    <p class="mx-auto mt-6 max-w-lg text-slate-600">
+      The URL may be mistyped or the page may have moved. Try the homepage or open a support ticket if you followed a
+      bookmarked link.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <Button href="/">Go home</Button>
+      <Button href="/contact" variant="secondary">
+        Contact support
+      </Button>
+    </div>
+  </div>
+</BaseLayout>

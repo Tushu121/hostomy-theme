@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import Button from '../components/Button.astro';
+import { site } from '../site.config';
+import { breadcrumbSchema } from '../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Support', url: `${site.url}/support` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Support center"
+  description="Get help from Hostomy — knowledge base, tickets, system status, and emergency contacts."
+  canonicalPath="/support"
+  jsonLd={jsonLd}
+>
+  <div class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Support' }]} />
+      <h1 class="font-display text-4xl font-bold text-slate-900 md:text-5xl">How can we help?</h1>
+      <p class="mt-6 max-w-2xl text-lg text-slate-600">
+        {site.supportHours}. Choose the channel that fits your issue — technical teams monitor all queues globally.
+      </p>
+      <div class="mt-10 grid gap-6 md:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 class="font-display text-xl font-semibold text-slate-900">Knowledge base</h2>
+          <p class="mt-2 text-slate-600">Step-by-step guides for DNS, email, migrations, and control panels.</p>
+          <div class="mt-6">
+            <Button href={site.knowledgeBaseUrl} external>
+              Browse articles
+            </Button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 class="font-display text-xl font-semibold text-slate-900">Submit a ticket</h2>
+          <p class="mt-2 text-slate-600">Best for technical issues, billing disputes, and complex migrations.</p>
+          <div class="mt-6">
+            <Button href={site.ticketUrl} external>
+              Open helpdesk
+            </Button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 class="font-display text-xl font-semibold text-slate-900">System status</h2>
+          <p class="mt-2 text-slate-600">Live incidents, maintenance windows, and historical uptime per region.</p>
+          <div class="mt-6">
+            <Button href={site.statusUrl} variant="secondary" external>
+              View status
+            </Button>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <h2 class="font-display text-xl font-semibold text-slate-900">Emergency hotline</h2>
+          <p class="mt-2 text-slate-600">Production-down events for managed customers — reference your PIN in the portal.</p>
+          <div class="mt-6">
+            <Button href={`tel:${site.phone.replace(/\s/g, '')}`} variant="secondary">
+              Call {site.phone}
+            </Button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,52 @@
+---
+type Variant =
+  | 'primary'
+  | 'secondary'
+  | 'secondaryOnLight'
+  | 'primaryOnBrand'
+  | 'outlineOnBrand'
+  | 'ghost';
+
+interface Props {
+  href?: string;
+  variant?: Variant;
+  class?: string;
+  external?: boolean;
+}
+
+const { href, variant = 'primary', class: className = '', external } = Astro.props;
+
+const base =
+  'inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 min-h-[44px]';
+
+const variants: Record<Variant, string> = {
+  primary:
+    'bg-brand-500 text-white hover:bg-brand-600 focus-visible:outline-brand-500 shadow-md shadow-sky-900/10',
+  secondary:
+    'border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50',
+  secondaryOnLight:
+    'border border-slate-200 bg-white text-slate-800 shadow-sm hover:border-slate-300 hover:bg-slate-50',
+  /** Solid CTA on blue gradient bands */
+  primaryOnBrand:
+    'bg-white text-brand-600 shadow-md hover:bg-sky-50 focus-visible:outline-white',
+  outlineOnBrand:
+    'border-2 border-white/80 bg-transparent text-white hover:bg-white/10 focus-visible:outline-white',
+  ghost: 'text-brand-600 hover:bg-sky-50 hover:text-brand-700',
+};
+
+const classes = `${base} ${variants[variant]} ${className}`.trim();
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+{
+  href ? (
+    <a href={href} class={classes} rel={rel} target={target}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes}>
+      <slot />
+    </button>
+  )
+}

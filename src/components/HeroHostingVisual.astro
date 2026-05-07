@@ -1,0 +1,146 @@
+---
+/**
+ * Fresh style:
+ * hosting control panel mockup (light UI), not 3D and not terminal-heavy.
+ */
+const usage = [28, 36, 42, 39, 55, 64, 59, 68, 62, 74];
+const services = [
+  { name: 'SSL Certificate', status: 'Active', tone: 'emerald' as const },
+  { name: 'Daily Backup', status: 'Completed', tone: 'sky' as const },
+  { name: 'Firewall', status: 'Protected', tone: 'emerald' as const },
+  { name: 'Malware Scan', status: 'No Threat', tone: 'emerald' as const },
+];
+---
+
+<div id="hero-visual-float" class="hero-visual-float relative mx-auto w-full max-w-[700px] overflow-visible lg:mx-0" aria-hidden="true">
+  <div class="pointer-events-none absolute -inset-10 rounded-[3rem] bg-gradient-to-br from-sky-200/70 via-brand-100/40 to-transparent blur-3xl"></div>
+
+  <div class="relative overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_30px_70px_-28px_rgba(14,165,233,0.45)]">
+    <div class="flex items-center justify-between border-b border-slate-200 bg-slate-50/90 px-4 py-3">
+      <div class="flex items-center gap-2">
+        <span class="h-2.5 w-2.5 rounded-full bg-rose-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-amber-400"></span>
+        <span class="h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
+        <span class="ml-2 text-xs font-semibold text-slate-600">Hostomy Control Center</span>
+      </div>
+      <span class="rounded-full bg-emerald-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-emerald-700">
+        99.9% Uptime
+      </span>
+    </div>
+
+    <div class="grid gap-4 p-4 md:grid-cols-[1.1fr_0.9fr]">
+      <div class="space-y-4">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <div class="mb-2 flex items-center justify-between">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">Hosting Usage</p>
+            <span class="text-[10px] font-semibold text-brand-700">Live</span>
+          </div>
+          <div class="flex h-24 items-end gap-1.5">
+            {
+              usage.map((h, i) => (
+                <span
+                  class="w-full rounded-t bg-gradient-to-t from-sky-300 to-brand-500 motion-safe:animate-barShimmer motion-reduce:animate-none"
+                  style={{ height: `${h}%`, animationDelay: `${i * 0.08}s` }}
+                ></span>
+              ))
+            }
+          </div>
+          <p class="mt-2 text-[10px] text-slate-500">CPU, RAM and I/O trend in last 24h</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+          <p class="mb-3 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Site Snapshot</p>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2">
+              <p class="text-slate-500">Primary Domain</p>
+              <p class="mt-0.5 font-semibold text-slate-700">hostomy.net</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2">
+              <p class="text-slate-500">Disk Space</p>
+              <p class="mt-0.5 font-semibold text-slate-700">46% used</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2">
+              <p class="text-slate-500">PHP Version</p>
+              <p class="mt-0.5 font-semibold text-slate-700">8.3 (LiteSpeed)</p>
+            </div>
+            <div class="rounded-lg bg-slate-50 px-2.5 py-2">
+              <p class="text-slate-500">WP Toolkit</p>
+              <p class="mt-0.5 font-semibold text-emerald-700">Enabled</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5">
+          <p class="mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Service Health</p>
+          <div class="space-y-2">
+            {
+              services.map((s) => (
+                <div class="flex items-center justify-between rounded-lg bg-slate-50 px-2.5 py-2 text-xs">
+                  <span class="text-slate-700">{s.name}</span>
+                  <span class:list={['font-semibold', s.tone === 'emerald' ? 'text-emerald-700' : 'text-sky-700']}>
+                    {s.status}
+                  </span>
+                </div>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-gradient-to-br from-sky-50 to-white p-3.5">
+          <p class="mb-2.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">Quick Actions</p>
+          <div class="grid grid-cols-2 gap-2 text-[11px] font-semibold">
+            <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700">Open cPanel</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700">Run Backup</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700">Manage DNS</span>
+            <span class="rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-slate-700">SSL Renew</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 bg-slate-50/90 px-4 py-3 text-[11px] font-semibold text-slate-600">
+      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1">cPanel/WHM</span>
+      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1">LiteSpeed Cache</span>
+      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1">Free SSL</span>
+      <span class="rounded-md border border-slate-200 bg-white px-2.5 py-1">Daily Backups</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const floatEl = document.getElementById('hero-visual-float');
+  if (floatEl) {
+    floatEl.animate(
+      [
+        { transform: 'translateY(-12px)' },
+        { transform: 'translateY(14px)' },
+        { transform: 'translateY(-12px)' },
+      ],
+      {
+        duration: 6200,
+        iterations: Number.POSITIVE_INFINITY,
+        easing: 'ease-in-out',
+      }
+    );
+  }
+</script>
+
+<style>
+  .hero-visual-float {
+    animation: heroVisualFloat 6.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes heroVisualFloat {
+    0%,
+    100% {
+      transform: translateY(-12px);
+    }
+    50% {
+      transform: translateY(14px);
+    }
+  }
+</style>
+

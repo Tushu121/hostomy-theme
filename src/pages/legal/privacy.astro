@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../site.config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Privacy policy', url: `${site.url}/legal/privacy` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Privacy policy"
+  description="How Hostomy collects, uses, and protects personal data when you use our websites and services."
+  canonicalPath="/legal/privacy"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Legal', href: '/legal/privacy' },
+        { label: 'Privacy policy' },
+      ]}
+    />
+    <h1 class="font-display text-4xl font-bold text-slate-900">Privacy policy</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: May 3, 2026 · Replace with counsel-approved copy.</p>
+  </div>
+  <article
+    class="mx-auto max-w-3xl space-y-6 px-4 pb-20 text-slate-600 md:pb-28 [&_a]:font-medium [&_a]:text-brand-600 [&_a]:underline [&_a]:transition-colors hover:[&_a]:text-brand-700 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-900"
+  >
+    <p>
+      {site.name} (“we”) respects your privacy. This policy explains what information we collect, how we use it, and
+      the choices available to you.
+    </p>
+    <h2>1. Data we collect</h2>
+    <p>
+      We collect account details (name, email, phone), billing records, technical logs (IP addresses, user agents), and
+      support communications. Optional analytics cookies may be used when you consent via our cookie banner.
+    </p>
+    <h2>2. How we use data</h2>
+    <p>
+      Data is used to deliver Services, detect abuse, improve reliability, comply with law, and communicate billing or
+      security notices.
+    </p>
+    <h2>3. Sharing</h2>
+    <p>
+      We share data with subprocessors (payment processors, infrastructure vendors, support tooling) under contractual
+      safeguards. We do not sell personal data.
+    </p>
+    <h2>4. Retention</h2>
+    <p>
+      We retain account data while your subscription is active and for a reasonable period afterward for legal,
+      tax, and dispute resolution purposes.
+    </p>
+    <h2>5. Your rights</h2>
+    <p>
+      Depending on jurisdiction, you may have rights to access, rectify, delete, or port your data. Contact{' '}
+      <a href={`mailto:${site.email}`}>{site.email}</a> to exercise these rights.
+    </p>
+  </article>
+</BaseLayout>

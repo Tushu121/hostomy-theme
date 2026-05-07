@@ -1,0 +1,105 @@
+---
+import { site } from '../site.config';
+
+const columns = [
+  {
+    title: 'Hosting',
+    links: [
+      { href: '/shared-hosting', label: 'Shared hosting' },
+      { href: '/vps-hosting', label: 'VPS hosting' },
+      { href: '/reseller-hosting', label: 'Reseller hosting' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { href: '/about', label: 'About' },
+      { href: '/contact', label: 'Contact' },
+      { href: '/support', label: 'Support' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { href: '/legal/terms', label: 'Terms of service' },
+      { href: '/legal/privacy', label: 'Privacy policy' },
+      { href: '/legal/refund', label: 'Refund policy' },
+      { href: '/legal/aup', label: 'Acceptable use' },
+      { href: '/legal/sla', label: 'SLA / uptime' },
+      { href: '/legal/data-centers', label: 'Data centers' },
+      { href: '/legal/payment-methods', label: 'Payment methods' },
+    ],
+  },
+];
+---
+
+<footer class="border-t border-slate-200 bg-white pb-28 pt-16 md:pb-16">
+  <div class="mx-auto grid max-w-content gap-12 px-4 md:grid-cols-4">
+    <div class="md:col-span-1">
+      <p class="font-display text-lg font-bold text-slate-900">{site.name}</p>
+      <p class="mt-3 text-sm text-slate-600">{site.tagline}</p>
+      <p class="mt-4 text-xs text-slate-500">{site.currencyNote}</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a
+          href={site.social.twitter}
+          class="text-slate-400 hover:text-brand-600"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Twitter"
+        >
+          𝕏
+        </a>
+        <a
+          href={site.social.facebook}
+          class="text-slate-400 hover:text-brand-600"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Facebook"
+        >
+          f
+        </a>
+        <a
+          href={site.social.linkedin}
+          class="text-slate-400 hover:text-brand-600"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+        >
+          in
+        </a>
+      </div>
+    </div>
+    {
+      columns.map((col) => (
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wide text-slate-500">{col.title}</p>
+          <ul class="mt-4 space-y-2">
+            {col.links.map((l) => (
+              <li>
+                <a href={l.href} class="text-sm text-slate-600 hover:text-brand-700">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+  <div class="mx-auto mt-12 max-w-content border-t border-slate-200 px-4 pt-8">
+    <div class="flex flex-col gap-4 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+      <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <p class="text-xs md:text-sm">
+        <a href={site.statusUrl} class="hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+          System status
+        </a>
+        <span class="mx-2" aria-hidden="true">
+          ·
+        </span>
+        <a href={site.ticketUrl} class="hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+          Submit ticket
+        </a>
+      </p>
+    </div>
+  </div>
+</footer>

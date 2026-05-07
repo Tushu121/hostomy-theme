@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../site.config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'SLA', url: `${site.url}/legal/sla` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Service level agreement"
+  description="Uptime commitments, measurement methodology, and service credits for eligible Hostomy plans."
+  canonicalPath="/legal/sla"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Legal', href: '/legal/sla' },
+        { label: 'SLA / uptime' },
+      ]}
+    />
+    <h1 class="font-display text-4xl font-bold text-slate-900">Service level agreement</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: May 3, 2026 · Replace with counsel-approved copy.</p>
+  </div>
+  <article
+    class="mx-auto max-w-3xl space-y-6 px-4 pb-20 text-slate-600 md:pb-28 [&_a]:font-medium [&_a]:text-brand-600 [&_a]:underline [&_a]:transition-colors hover:[&_a]:text-brand-700 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-900"
+  >
+    <p>
+      {site.name} targets <strong class="text-slate-900">99.9% monthly uptime</strong> for eligible shared, reseller, and
+      managed services, measured at the network edge excluding scheduled maintenance announced at least 24 hours in
+      advance.
+    </p>
+    <h2>1. Exclusions</h2>
+    <p>
+      Downtime caused by customer misconfiguration, upstream ISP issues outside our control, DDoS attacks exceeding
+      purchased mitigation capacity, or emergency maintenance is excluded from uptime calculations.
+    </p>
+    <h2>2. Credits</h2>
+    <p>
+      If uptime falls below the published threshold in a calendar month, you may request a service credit by filing a
+      ticket within 15 days. Credits are applied to future invoices and are capped as described in your service order.
+    </p>
+    <h2>3. Sole remedy</h2>
+    <p>
+      SLA credits are your sole and exclusive remedy for availability failures unless mandatory law provides otherwise.
+    </p>
+  </article>
+</BaseLayout>

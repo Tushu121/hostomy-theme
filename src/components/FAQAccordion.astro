@@ -1,0 +1,36 @@
+---
+import type { FAQItem } from '../data/faqs';
+
+interface Props {
+  items: FAQItem[];
+  idPrefix: string;
+}
+
+const { items, idPrefix } = Astro.props;
+---
+
+<div class="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white shadow-card">
+  {
+    items.map((item, i) => {
+      const panelId = `${idPrefix}-panel-${i}`;
+      const buttonId = `${idPrefix}-button-${i}`;
+      return (
+        <details class="group p-0">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 text-left font-medium text-slate-900 marker:content-none [&::-webkit-details-marker]:hidden"
+            id={buttonId}
+            aria-controls={panelId}
+          >
+            {item.question}
+            <span class="text-brand-500 transition group-open:rotate-180" aria-hidden="true">
+              ▼
+            </span>
+          </summary>
+          <div id={panelId} role="region" class="border-t border-slate-100 px-5 py-4 text-slate-600">
+            {item.answer}
+          </div>
+        </details>
+      );
+    })
+  }
+</div>

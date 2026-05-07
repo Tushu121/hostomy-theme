@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../site.config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Refund policy', url: `${site.url}/legal/refund` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Refund policy"
+  description="Money-back guarantee windows, non-refundable items, and how to request a refund from Hostomy."
+  canonicalPath="/legal/refund"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Legal', href: '/legal/refund' },
+        { label: 'Refund policy' },
+      ]}
+    />
+    <h1 class="font-display text-4xl font-bold text-slate-900">Refund & money-back policy</h1>
+    <p class="mt-2 text-sm text-slate-500">Last updated: May 3, 2026 · Replace with counsel-approved copy.</p>
+  </div>
+  <article
+    class="mx-auto max-w-3xl space-y-6 px-4 pb-20 text-slate-600 md:pb-28 [&_a]:font-medium [&_a]:text-brand-600 [&_a]:underline [&_a]:transition-colors hover:[&_a]:text-brand-700 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-900"
+  >
+    <p>
+      {site.name} offers a <strong class="text-slate-900">30-day money-back guarantee</strong> on qualifying shared and
+      reseller hosting plans purchased directly from us, unless otherwise stated at checkout.
+    </p>
+    <h2>1. Eligibility</h2>
+    <p>
+      Refunds apply to first-time purchases of eligible plans. Domain registrations, licenses, migration fees, and
+      third-party add-ons are generally non-refundable once provisioned.
+    </p>
+    <h2>2. How to request</h2>
+    <p>
+      Open a billing ticket from the client area or email <a href={`mailto:${site.email}`}>{site.email}</a> with your
+      account ID. Approved refunds are credited to the original payment method within 5–10 business days depending on
+      your bank.
+    </p>
+    <h2>3. Abuse</h2>
+    <p>
+      Accounts terminated for violations of the <a href="/legal/aup">Acceptable Use Policy</a> are not eligible for
+      refunds.
+    </p>
+  </article>
+</BaseLayout>

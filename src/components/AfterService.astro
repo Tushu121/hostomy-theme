@@ -1,0 +1,49 @@
+---
+import { site } from '../site.config';
+
+const metrics = [
+  { value: site.stats.trustpilotRating, label: 'Trustpilot rating' },
+  { value: site.stats.avgResponse, label: 'Avg. support response' },
+  { value: site.stats.firstTimeResolution, label: 'Solved first time' },
+  { value: site.stats.nps, label: 'Industry-leading NPS' },
+] as const;
+---
+
+<section
+  class="border-y border-slate-200/90 bg-[#fafbfc] py-20 md:py-24 lg:py-28"
+  aria-labelledby="after-service-title"
+>
+  <div class="mx-auto max-w-content px-4">
+    <header class="mx-auto max-w-2xl text-center sm:max-w-[40rem] lg:max-w-[42rem]">
+      <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-brand-600 md:text-xs">After service</p>
+      <h2
+        id="after-service-title"
+        class="mt-3 text-balance font-display text-[1.65rem] font-semibold leading-snug tracking-tight text-slate-900 sm:text-3xl md:text-[2rem] md:leading-tight"
+      >
+        After service? You can count on it.
+      </h2>
+      <p class="mt-5 text-balance text-base leading-[1.65] text-slate-600 md:text-[17px] md:leading-relaxed">
+        We stay with you from launch day to scale-up — proactive monitoring, transparent communication, and human support.
+      </p>
+    </header>
+
+    <div
+      class="mx-auto mt-12 max-w-5xl overflow-hidden rounded-xl border border-slate-200/95 bg-slate-200/80 shadow-sm md:mt-14 lg:mt-16"
+    >
+      <div class="grid gap-px sm:grid-cols-2 lg:grid-cols-4">
+        {
+          metrics.map((m) => (
+            <div class="flex flex-col items-center justify-center bg-white px-6 py-9 text-center sm:py-10 lg:py-11">
+              <p class="font-display text-[1.65rem] font-semibold tabular-nums tracking-tight text-brand-600 md:text-3xl">
+                {m.value}
+              </p>
+              <p class="mt-2 max-w-[12rem] text-[11px] font-medium uppercase tracking-[0.16em] text-slate-500">
+                {m.label}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>

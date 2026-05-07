@@ -1,0 +1,151 @@
+---
+import { site } from '../site.config';
+import NavItemIcon from './NavItemIcon.astro';
+
+const hosting = [
+  { href: '/shared-hosting', label: 'Websites & WordPress', icon: 'shared' as const },
+  { href: '/vps-hosting', label: 'Cloud VPS', icon: 'vps' as const },
+  { href: '/reseller-hosting', label: 'Reseller hub', icon: 'reseller' as const },
+];
+
+const nav = [
+  { href: '/support', label: 'Help center', icon: 'help' as const },
+  { href: '/about', label: 'Why Hostomy', icon: 'about' as const },
+  { href: '/contact', label: 'Talk to us', icon: 'contact' as const },
+];
+---
+
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-white"
+>
+  Skip to main content
+</a>
+
+<div class="border-b border-slate-200/80 bg-sky-50/80 text-xs text-slate-600">
+  <div class="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-4 py-2">
+    <span>{site.supportHours}</span>
+    <div class="flex flex-wrap items-center gap-4">
+      <a href={`tel:${site.phone.replace(/\s/g, '')}`} class="font-medium hover:text-brand-700">
+        {site.phone}
+      </a>
+      <a href={site.chatUrl} class="font-semibold text-brand-600 hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+        Live chat
+      </a>
+    </div>
+  </div>
+</div>
+
+<header
+  class="sticky top-0 z-50 border-b border-slate-200/90 bg-white/90 shadow-sm backdrop-blur-md"
+  id="site-header"
+>
+  <div
+    class="site-header-bar mx-auto flex max-w-content items-center justify-between gap-4 px-4 py-3 md:py-4"
+  >
+    <a href="/" class="flex items-center gap-2 font-display font-bold text-slate-900">
+      <span
+        class="site-header-logo-mark flex h-9 w-9 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white"
+        aria-hidden="true"
+      >
+        H
+      </span>
+      <span class="site-header-logo-text text-lg">{site.name}</span>
+    </a>
+
+    <nav class="site-header-nav hidden items-center gap-8 md:flex" aria-label="Primary">
+      <div class="group relative">
+        <button type="button" class="flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-slate-900">
+          Hosting
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div
+          class="invisible absolute left-0 top-full z-50 mt-2 min-w-[248px] rounded-xl border border-slate-100 bg-white py-2 opacity-0 shadow-lg ring-1 ring-slate-900/5 transition group-hover:visible group-hover:opacity-100"
+          role="menu"
+          aria-label="Hosting services"
+        >
+          {
+            hosting.map((l) => (
+              <a
+                href={l.href}
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-brand-700"
+                role="menuitem"
+              >
+                <NavItemIcon name={l.icon} />
+                {l.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      {
+        nav.map((l) => (
+          <a href={l.href} class="flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900">
+            <NavItemIcon name={l.icon} />
+            {l.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="hidden items-center gap-3 md:flex">
+      <a
+        href={site.clientAreaUrl}
+        class="text-sm font-semibold text-brand-600 hover:text-brand-700"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Client area
+      </a>
+      <a
+        href="/shared-hosting#plans"
+        class="rounded-xl bg-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-600"
+      >
+        View plans
+      </a>
+    </div>
+
+    <details class="relative md:hidden">
+      <summary
+        class="list-none rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 marker:content-none [&::-webkit-details-marker]:hidden"
+        aria-label="Open menu"
+      >
+        Menu
+      </summary>
+      <div
+        class="absolute right-0 top-full z-50 mt-2 w-64 rounded-xl border border-slate-100 bg-white py-2 shadow-lg ring-1 ring-slate-900/5"
+      >
+        <p class="px-4 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Hosting</p>
+        {
+          hosting.map((l) => (
+            <a href={l.href} class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+              <NavItemIcon name={l.icon} />
+              {l.label}
+            </a>
+          ))
+        }
+        <hr class="my-2 border-slate-100" />
+        {
+          nav.map((l) => (
+            <a href={l.href} class="flex items-center gap-3 px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50">
+              <NavItemIcon name={l.icon} />
+              {l.label}
+            </a>
+          ))
+        }
+        <hr class="my-2 border-slate-100" />
+        <a
+          href={site.clientAreaUrl}
+          class="block px-4 py-2 text-sm font-semibold text-brand-600 hover:bg-slate-50"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Client area
+        </a>
+        <a href="/shared-hosting#plans" class="block px-4 py-3 text-sm font-semibold text-brand-600 hover:bg-slate-50">
+          View plans
+        </a>
+      </div>
+    </details>
+  </div>
+</header>

@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { site } from '../../site.config';
+import { breadcrumbSchema } from '../../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Payment methods', url: `${site.url}/legal/payment-methods` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Payment methods"
+  description="Accepted payment brands, currencies, and billing cadence for Hostomy services."
+  canonicalPath="/legal/payment-methods"
+  jsonLd={jsonLd}
+>
+  <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+    <Breadcrumb
+      items={[
+        { label: 'Home', href: '/' },
+        { label: 'Legal', href: '/legal/payment-methods' },
+        { label: 'Payment methods' },
+      ]}
+    />
+    <h1 class="font-display text-4xl font-bold text-slate-900">Payment methods</h1>
+    <p class="mt-2 text-sm text-slate-500">Update this list to match your billing platform configuration.</p>
+  </div>
+  <article
+    class="mx-auto max-w-3xl space-y-6 px-4 pb-20 text-slate-600 md:pb-28 [&_h2]:pt-4 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-slate-900"
+  >
+    <p>{site.currencyNote}</p>
+    <h2>Accepted brands</h2>
+    <ul class="list-disc space-y-2 pl-5">
+      <li>Visa, Mastercard, American Express</li>
+      <li>Discover / UnionPay (where Stripe or your processor supports)</li>
+      <li>ACH / SEPA debit for verified business accounts upon request</li>
+      <li>Wire transfer for annual enterprise agreements</li>
+    </ul>
+    <h2>Billing cadence</h2>
+    <p>
+      Monthly and annual billing are available for most self-serve plans. Annual prepay may include discounts advertised
+      on the pricing page.
+    </p>
+  </article>
+</BaseLayout>

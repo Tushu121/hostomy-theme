@@ -1,0 +1,162 @@
+---
+/**
+ * Soft pastel service cards — calm SaaS / startup aesthetic.
+ */
+type Service = {
+  title: string;
+  description: string;
+  price: string;
+  href: string;
+  pastel: 'blue' | 'green' | 'beige';
+  icon: 'site' | 'wordpress' | 'vps';
+};
+
+const services: Service[] = [
+  {
+    title: 'Website hosting',
+    description:
+      'Fast, dependable hosting for portfolios, small business sites, and landing pages. NVMe storage, free SSL, and email-ready plans.',
+    price: '2.95',
+    href: '/shared-hosting',
+    pastel: 'blue',
+    icon: 'site',
+  },
+  {
+    title: 'WordPress hosting',
+    description:
+      'Optimized stack for WordPress with caching-friendly defaults, daily backups, and staging when you need to test changes safely.',
+    price: '2.95',
+    href: '/shared-hosting#plans',
+    pastel: 'green',
+    icon: 'wordpress',
+  },
+  {
+    title: 'VPS hosting',
+    description:
+      'Isolated resources and full control for apps, APIs, and databases. Root access, predictable performance, and room to scale.',
+    price: '6',
+    href: '/vps-hosting',
+    pastel: 'beige',
+    icon: 'vps',
+  },
+];
+
+const pastelClasses: Record<Service['pastel'], string> = {
+  blue: 'bg-[#e3f2fb] shadow-[0_2px_20px_rgba(59,130,246,0.06)]',
+  green: 'bg-[#e8f5ef] shadow-[0_2px_20px_rgba(16,185,129,0.06)]',
+  beige: 'bg-[#f5efe6] shadow-[0_2px_20px_rgba(180,140,90,0.07)]',
+};
+---
+
+<section class="bg-[#f9fafb] pt-16 pb-10 md:pt-20 md:pb-12" aria-labelledby="hosting-services-heading">
+  <div class="mx-auto max-w-content px-4 sm:px-6 lg:px-8">
+    <header class="max-w-2xl text-left">
+      <h2
+        id="hosting-services-heading"
+        class="font-display text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl md:text-[2.5rem] md:leading-tight"
+      >
+        Hosting that fits the way you build
+      </h2>
+      <p class="mt-4 text-lg leading-relaxed text-slate-600 md:text-xl">
+        Simple plans, clear pricing, and friendly support — pick what matches your project today.
+      </p>
+    </header>
+
+    <div class="mt-10 grid gap-8 md:mt-12 md:grid-cols-3 md:gap-6 lg:gap-8">
+      {
+        services.map((s) => (
+          <article
+            class:list={[
+              'flex h-full flex-col rounded-3xl px-7 py-8 transition duration-300 md:px-8 md:py-10',
+              pastelClasses[s.pastel],
+              'hover:-translate-y-0.5 hover:shadow-[0_8px_32px_rgba(15,23,42,0.06)]',
+            ]}
+          >
+            <!-- Line-style / hand-drawn feel icons -->
+            <div class="mb-7 flex h-14 w-14 items-center justify-center text-slate-700" aria-hidden="true">
+              {s.icon === 'site' && (
+                <svg class="h-12 w-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M24 6C14 6 6 14 6 24s8 18 18 18 18-8 18-18S34 6 24 6Z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M8 20c4 1 8 2 16 2s12-1 16-2M10 28c5 1 10 2 14 2s9-1 14-2"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                  <path d="M24 8v32" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" opacity="0.85" />
+                </svg>
+              )}
+              {s.icon === 'wordpress' && (
+                <svg class="h-12 w-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M14 36c-2-4-3-8-3-12 0-10 7-18 16-18 2 0 4 .3 6 1"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M33 12c3 3 5 8 5 12 0 11-9 20-20 20-2 0-4-.2-6-.7"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="24" cy="22" r="5" stroke="currentColor" stroke-width="1.75" />
+                  <path d="M22 31l4 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                </svg>
+              )}
+              {s.icon === 'vps' && (
+                <svg class="h-12 w-12" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path
+                    d="M12 14h24v8H12v-8zM12 26h24v8H12v-8z"
+                    stroke="currentColor"
+                    stroke-width="1.75"
+                    stroke-linejoin="round"
+                  />
+                  <path d="M8 18v1M8 30v1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                  <circle cx="18" cy="18" r="1.2" fill="currentColor" />
+                  <circle cx="18" cy="30" r="1.2" fill="currentColor" />
+                  <path
+                    d="M28 18h6M28 30h5"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    opacity="0.7"
+                  />
+                </svg>
+              )}
+            </div>
+
+            <h3 class="font-display text-xl font-bold tracking-tight text-slate-900 md:text-[1.35rem]">{s.title}</h3>
+            <p class="mt-4 flex-1 text-[15px] leading-relaxed text-slate-600 md:text-base">{s.description}</p>
+
+            <div class="mt-8 border-t border-slate-900/[0.06] pt-7">
+              <p class="text-sm font-medium text-slate-500">Starting at</p>
+              <p class="mt-1.5 flex items-baseline gap-1">
+                <span class="font-display text-3xl font-bold tabular-nums tracking-tight text-slate-900 md:text-[2rem]">
+                  ${s.price}
+                </span>
+                <span class="text-base font-medium text-slate-600">/mo</span>
+              </p>
+            </div>
+
+            <a
+              href={s.href}
+              class="group mt-6 inline-flex items-center gap-1.5 rounded-md text-sm font-semibold text-slate-700 underline decoration-slate-400/50 underline-offset-4 outline-none transition hover:text-slate-900 hover:decoration-slate-600 focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2"
+            >
+              View plans &amp; pricing
+              <span class="text-base transition-transform group-hover:translate-x-0.5" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

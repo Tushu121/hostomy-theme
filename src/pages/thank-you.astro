@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Thank you"
+  description="Thanks for contacting Hostomy. A specialist will reply shortly."
+  canonicalPath="/thank-you"
+>
+  <div class="mx-auto max-w-content px-4 py-20 text-center md:py-28">
+    <h1 class="font-display text-4xl font-bold text-slate-900">Message received</h1>
+    <p class="mx-auto mt-6 max-w-xl text-lg text-slate-600">
+      Thanks for reaching out. If you submitted the contact form, you should receive a confirmation email within a few
+      minutes. Need faster help? Start a live chat anytime.
+    </p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <Button href="/">Back to home</Button>
+      <Button href="/support" variant="secondary">
+        Visit support
+      </Button>
+    </div>
+  </div>
+</BaseLayout>

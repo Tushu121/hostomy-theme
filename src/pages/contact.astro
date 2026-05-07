@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { site } from '../site.config';
+import { breadcrumbSchema } from '../lib/schema';
+
+const jsonLd = [
+  breadcrumbSchema([
+    { name: 'Home', url: `${site.url}/` },
+    { name: 'Contact', url: `${site.url}/contact` },
+  ]),
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description="Reach the Hostomy team for sales, migrations, press, or partnerships. Average first response under 30 minutes on business days."
+  canonicalPath="/contact"
+  jsonLd={jsonLd}
+>
+  <div class="border-b border-slate-100 bg-white">
+    <div class="mx-auto max-w-content px-4 py-10 md:py-14">
+      <Breadcrumb items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+      <h1 class="font-display text-4xl font-bold text-slate-900 md:text-5xl">Let's talk</h1>
+      <p class="mt-6 max-w-2xl text-lg text-slate-600">
+        Prefer a ticket? Visit the{' '}
+        <a href={site.ticketUrl} class="font-semibold text-brand-600 hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+          helpdesk
+        </a>
+        . For billing changes, sign in to the{' '}
+        <a href={site.clientAreaUrl} class="font-semibold text-brand-600 hover:text-brand-700" target="_blank" rel="noopener noreferrer">
+          client area
+        </a>
+        .
+      </p>
+      <div class="mt-10 grid gap-10 lg:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card md:p-8">
+          <h2 class="font-display text-xl font-semibold text-slate-900">Send a message</h2>
+          <p class="mt-2 text-sm text-slate-600">{site.supportHours}</p>
+          <div class="mt-8">
+            <ContactForm />
+          </div>
+        </div>
+        <div class="space-y-6">
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6">
+            <h3 class="font-semibold text-slate-900">Phone</h3>
+            <a class="mt-2 block font-medium text-brand-600 hover:text-brand-700" href={`tel:${site.phone.replace(/\s/g, '')}`}>
+              {site.phone}
+            </a>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6">
+            <h3 class="font-semibold text-slate-900">Email</h3>
+            <a class="mt-2 block font-medium text-brand-600 hover:text-brand-700" href={`mailto:${site.email}`}>
+              {site.email}
+            </a>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/80 p-6">
+            <h3 class="font-semibold text-slate-900">Live chat</h3>
+            <a
+              class="mt-2 inline-flex font-medium text-brand-600 hover:text-brand-700"
+              href={site.chatUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open chat widget
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

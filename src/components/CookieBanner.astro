@@ -1,0 +1,53 @@
+<div
+  id="cookie-banner"
+  class="fixed bottom-0 left-0 right-0 z-[60] hidden border-t border-slate-200 bg-white p-4 shadow-lg md:left-auto md:right-4 md:bottom-4 md:max-w-md md:rounded-2xl md:border md:ring-1 md:ring-slate-900/5"
+  role="dialog"
+  aria-label="Cookie consent"
+  aria-live="polite"
+>
+  <p class="text-sm text-slate-600">
+    We use essential cookies to run this site and optional analytics to improve it. See our{' '}
+    <a href="/legal/privacy" class="font-medium text-brand-600 underline hover:text-brand-700">Privacy policy</a>.
+  </p>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <button
+      type="button"
+      id="cookie-accept"
+      class="rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600"
+    >
+      Accept
+    </button>
+    <button
+      type="button"
+      id="cookie-essential"
+      class="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+    >
+      Essential only
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'hostomy_cookie_consent';
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+    try {
+      if (localStorage.getItem(KEY)) return;
+    } catch (e) {
+      return;
+    }
+    banner.classList.remove('hidden');
+    function save(val) {
+      try {
+        localStorage.setItem(KEY, val);
+      } catch (e) {}
+      banner.classList.add('hidden');
+      if (val === 'all' && window.hostomyLoadAnalytics) window.hostomyLoadAnalytics();
+    }
+    var accept = document.getElementById('cookie-accept');
+    var essential = document.getElementById('cookie-essential');
+    if (accept) accept.addEventListener('click', function () { save('all'); });
+    if (essential) essential.addEventListener('click', function () { save('essential'); });
+  })();
+</script>
